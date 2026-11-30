@@ -74,6 +74,11 @@ public record FeedConfig(double affinity, double proximity, double time, double 
      */
     public static final int PPR_RUN_MAX_AGE_HOURS = 24;
 
+    /** notForMe isn't a signal's weight: it scales a penalty inside affinity. */
+    public double weightSum() {
+        return affinity + proximity + time + popularity + jitter + ppr;
+    }
+
     public static FeedConfig fromEnvironment() {
         return parse(System.getenv("FEED_WEIGHTS"));
     }

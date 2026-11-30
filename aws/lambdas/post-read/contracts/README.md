@@ -46,14 +46,14 @@ lists them all, for the list behind the card's friends line.
 
 ```
 GET /feed?limit=20&latitude=54.35&longitude=18.65     first page
-GET /feed?limit=20&cursor=eyJ2Ijox...                 every later page
+GET /feed?limit=20&cursor=eyJ2Ijoy...                 every later page
 ```
 
 ```json
 {
   "mode": "RANKED",
   "items": [ { "id": "…", "title": "…", "startsAt": "…" } ],
-  "page": { "limit": 20, "hasMore": true, "nextCursor": "eyJ2Ijox..." }
+  "page": { "limit": 20, "hasMore": true, "nextCursor": "eyJ2Ijoy..." }
 }
 ```
 
