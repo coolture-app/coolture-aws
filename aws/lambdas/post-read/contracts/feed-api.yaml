@@ -51,7 +51,7 @@ paths:
                   value:
                     mode: RANKED
                     items: []
-                    page: {limit: 20, hasMore: true, nextCursor: eyJ2IjoxLCJrIjoiUiJ9}
+                    page: {limit: 20, hasMore: true, nextCursor: eyJ2IjoyLCJrIjoiUiJ9}
                 fallback:
                   summary: Ranking failed, upcoming order, last page
                   value:

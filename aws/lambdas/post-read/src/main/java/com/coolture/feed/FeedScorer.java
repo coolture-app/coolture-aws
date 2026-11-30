@@ -23,7 +23,10 @@ public final class FeedScorer {
     public record Facts(UUID id, Instant startsAt, Instant endsAt, int engagement, Double similarity, Double meters,
                         double nearMark, boolean standing, Double ppr) {}
 
-    /** The parts before weighting, and the weighted total. */
+    /**
+     * The parts before weighting, and the weighted total divided by the weights' sum, so it stays within 0 to 1
+     * whatever FEED_WEIGHTS says. Dividing every post by one number keeps the order.
+     */
     public record Score(double affinity, double notForMe, double proximity, double time, double popularity,
                         double jitter, double ppr, double total) {}
 
@@ -49,12 +52,15 @@ public final class FeedScorer {
         // The PageRank job writes only the posts it lifts above NEUTRAL (recommender/ppr), so no row means NEUTRAL.
         double ppr = facts.ppr() == null ? FeedConfig.NEUTRAL : facts.ppr();
 
-        double total = config.affinity() * affinity
+        double weighted = config.affinity() * affinity
             + config.proximity() * proximity
             + config.time() * time
             + config.popularity() * popularity
             + config.jitter() * jitter
             + config.ppr() * ppr;
+        double sum = config.weightSum();
+        // Every weight 0 makes every post equal, and the id tie-break orders them.
+        double total = sum > 0 ? weighted / sum : 0;
 
         return new Score(affinity, notForMe, proximity, time, popularity, jitter, ppr, total);
     }

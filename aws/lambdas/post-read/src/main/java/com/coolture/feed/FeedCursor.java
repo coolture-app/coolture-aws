@@ -17,7 +17,8 @@ import java.util.UUID;
 public record FeedCursor(int v, String k, Instant t, Long seed, Double s, UUID id, Double lat, Double lon,
                          Upcoming.Position u) {
 
-    private static final int VERSION = 1;
+    /** 2 since totals are divided by the weights' sum: a version 1 score can't be compared, so its session restarts. */
+    private static final int VERSION = 2;
     private static final String RANKED = "R";
     private static final String UPCOMING = "U";
 

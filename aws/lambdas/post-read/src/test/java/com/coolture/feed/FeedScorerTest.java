@@ -47,8 +47,42 @@ class FeedScorerTest {
         assertEquals(Math.exp(-1), score.time(), 1e-12);
         assertEquals(1.0, score.popularity(), 1e-12);
         FeedConfig w = FeedConfig.DEFAULTS;
-        assertEquals(w.affinity() * 0.75 + (w.proximity() + w.time()) * Math.exp(-1) + w.popularity() + w.ppr() * FeedConfig.NEUTRAL,
-            score.total(), 1e-12);
+        double weighted = w.affinity() * 0.75 + (w.proximity() + w.time()) * Math.exp(-1) + w.popularity()
+            + w.ppr() * FeedConfig.NEUTRAL;
+        assertEquals(weighted / NO_JITTER.weightSum(), score.total(), 1e-12);
+    }
+
+    @Test
+    void total_staysWithinZeroAndOne_whateverTheWeightsSum() {
+        FeedScorer.Facts best = TestFacts.startingAt(AS_OF).engagement(1_000).similarity(0.45).meters(0.0).ppr(1.0)
+            .build();
+        FeedScorer.Facts worst = TestFacts.startingAt(AS_OF.plus(Duration.ofDays(3_000))).similarity(-0.45)
+            .meters(1e9).ppr(0.0).build();
+
+        for (String weights : List.of("default", "affinity=2,proximity=1.5,time=1,popularity=1,ppr=1",
+                                      "affinity=0.01,proximity=0,time=0,popularity=0,jitter=0,ppr=0")) {
+            FeedScorer scorer = new FeedScorer(FeedConfig.parse(weights));
+            for (long seed = 0; seed < 50; seed++) {
+                double high = scorer.score(best, AS_OF, seed).total();
+                double low = scorer.score(worst, AS_OF, seed).total();
+                assertTrue(high <= 1 && low >= 0 && low < high, weights + ": " + low + " to " + high);
+            }
+        }
+    }
+
+    @Test
+    void total_keepsTheOrderOfTheWeightedSum() {
+        List<FeedScorer.Facts> posts = variedPosts(0.1, 5_000.0);
+        FeedConfig doubled = FeedConfig.parse("affinity=1.3,proximity=0.3,time=0.2,popularity=0.2,jitter=0.2,ppr=0.2");
+
+        assertEquals(order(DEFAULT, posts, 9), order(new FeedScorer(doubled), posts, 9));
+    }
+
+    @Test
+    void total_isZero_whenEveryWeightIs() {
+        FeedConfig off = FeedConfig.parse("affinity=0,proximity=0,time=0,popularity=0,jitter=0,ppr=0");
+
+        assertEquals(0.0, new FeedScorer(off).score(TestFacts.startingAt(AS_OF).build(), AS_OF, 3).total());
     }
 
     @Test
