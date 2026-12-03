@@ -21,7 +21,7 @@ with their own tastes, and a guest. It works on Windows (Git Bash or PowerShell)
 Then, in this folder and in `../coolture-frontend`:
 
 ```bash
-mise trust && mise install    # Java 21 (sets JAVA_HOME), Maven, Python, the SAM CLI, Node 24, Hurl
+mise trust && mise install    # Java 25 (sets JAVA_HOME), Maven, Python, the SAM CLI, Node 24, Hurl
 make doctor                   # checks the tools, Docker, ports and disk, and says what to fix
 ```
 

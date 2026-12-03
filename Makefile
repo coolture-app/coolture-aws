@@ -40,7 +40,7 @@ SAM_LOCAL_ARGS := --template-file .aws-sam/build/template.yaml --skip-pull-image
 	--parameter-overrides GarageAccessKeyId=$(GARAGE_ACCESS_KEY_ID) GarageAccessKeySecret=$(GARAGE_ACCESS_KEY_SECRET) \
 	CorsAllowedOrigins=http://localhost:$(FRONTEND_PORT),http://localhost:$(API_DOCS_PORT)
 # The containers sam local starts for the API and the embedding workers. Ctrl+C doesn't always remove them on Windows.
-LAMBDA_IMAGES := public.ecr.aws/lambda/java:21-rapid-x86_64 public.ecr.aws/lambda/python:3.13-rapid-x86_64 \
+LAMBDA_IMAGES := public.ecr.aws/lambda/java:25-rapid-x86_64 public.ecr.aws/lambda/python:3.13-rapid-x86_64 \
 	postembeddingfunction:rapid-x86_64
 EMBEDDINGS_TEMPLATE := .aws-sam/embeddings/template.yaml
 # The post-embedding worker's image, which sam build tags from DockerTag in recommender/template.yaml.

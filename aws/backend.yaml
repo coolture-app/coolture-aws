@@ -71,8 +71,11 @@ Conditions:
 
 Globals:
   Function:
-    Runtime: java21
+    Runtime: java25
     Architectures: !If [IsAWS, [arm64], [x86_64]]
+    AutoPublishAlias: live
+    SnapStart:
+      ApplyOn: PublishedVersions
     MemorySize: 512
     Timeout: 30
     VpcConfig: !If
@@ -225,7 +228,8 @@ Resources:
       Runtime: python3.13
       MemorySize: 256
       Timeout: 600
-      AutoPublishAlias: live
+      SnapStart:
+        ApplyOn: None
       Environment:
         Variables:
           DB_USERNAME: !Ref DbUsername
