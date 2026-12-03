@@ -59,7 +59,7 @@ embed-users: ## Recompute user embeddings locally (same as the 30-min schedule i
 local: build ## Start local API on localhost:3000
 	@echo "API: http://localhost:3000"
 	@echo "DB: host.docker.internal:5430"
-	@docker rm -f $$(docker ps -q --filter ancestor=public.ecr.aws/lambda/java:21-rapid-x86_64) 2>/dev/null || true
+	@docker rm -f $$(docker ps -q --filter ancestor=public.ecr.aws/lambda/java:25-rapid-x86_64) 2>/dev/null || true
 	@sam local start-api --template-file .aws-sam/build/template.yaml --warm-containers EAGER --skip-pull-image
 
 validate: ## Validate SAM templates

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SAM_CLI_VERSION=1.144.0
+SAM_CLI_VERSION=1.174.1
 MAVEN_VERSION=3.9.11
 TOOLS_DIR="${RUNNER_TEMP:?run this on a GitHub Actions runner}"
 

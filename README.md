@@ -143,7 +143,7 @@ When `ENVIRONMENT=local` (set automatically in `make local`):
 - AWS SAM CLI
 - Docker
 - Maven 3.x
-- Java 21
+- Java 25
 - PostgreSQL client (optional, for running migrations)
 
 ## Local Development
