@@ -243,7 +243,7 @@ deploy_stack() {
     fi
     if [[ "$stack" == scraper ]] && ! aws secretsmanager get-secret-value \
         --secret-id "coolture-$ENVIRONMENT-scraper-bot" --query VersionId --output text > /dev/null 2>&1; then
-        echo "The scraper's bot has no password yet. See \"On an always-on computer\" in scraper/README.md"
+        echo "The scraper's bot has no password yet: put its username and password in the secret coolture-$ENVIRONMENT-scraper-bot"
     fi
 }
 

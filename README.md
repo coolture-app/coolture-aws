@@ -41,7 +41,7 @@ cd ../coolture-frontend && npm install && npm start    # terminal 3: http://loca
 gitignored `scraper/snapshot/` skips that), loads a sample of it through the API as `coolture_bot`, embeds interests and
 posts, derives their kinds, has the demo users and their friends react to and mark posts, and scores every user's events
 with personalised PageRank. The first run is long, mostly the scrape and the embedding image's build; later runs add
-only what's missing. How the snapshot is picked and loaded is in [scraper/README.md](scraper/README.md#snapshot-and-seed).
+only what's missing.
 
 **The geocoder**, Photon with an index of Poland, serves the post form's place search and locates the scraper's
 events. `make geo-index` builds it once, with 3 GB of disk, alone because of the memory. Then `make up` starts it on
@@ -141,8 +141,8 @@ db/                             # Local Postgres image (PostGIS, pgvector) and t
 garage/                         # Local S3 storage
 geocoder/                       # Photon's image and photon.sh, run the same locally and on the AWS instance
 migrations/                     # SQL migrations, including the recommender's rec_ tables
-recommender/                    # Embedding workers and the recommender, see its README
-scraper/                        # trojmiasto.pl scraper, snapshot and seed, see its README
+recommender/                    # Embedding workers and the recommender
+scraper/                        # trojmiasto.pl scraper, snapshot and seed
 scripts/                        # deploy.sh, doctor.sh, embed-posts.sh, geo-publish.sh
 ```
 
@@ -186,8 +186,7 @@ as `203.0.113.7/32`, before testing a fresh deploy. The addresses never live in 
 
 **The network has no internet access,** to keep the fixed cost at zero: private subnets only, no NAT and no interface
 endpoints. VPC Lambdas reach Aurora and S3 (a free gateway endpoint) and nothing else, so anything needing the internet
-or another AWS API runs outside the VPC. Embedding requests go through S3 for that reason, see
-[recommender/README.md](recommender/README.md#embeddings).
+or another AWS API runs outside the VPC. Embedding requests go through S3 for that reason.
 
 ### The geocoder
 
@@ -221,5 +220,4 @@ A proxy Lambda inside the VPC, behind an IAM-signed function URL, lets the scrap
 
 trojmiasto.pl refuses AWS's addresses, so the scraper imports into AWS from an always-on computer outside it, on a
 timer. `make deploy-scraper` adds what it uses there: a runner role and the user the computer signs in as, the bot's
-secret, the ledger and a log group. Setting up the computer is in
-[scraper/README.md](scraper/README.md#on-an-always-on-computer).
+secret, the ledger and a log group.

@@ -2,7 +2,7 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Coolture scraper - what scraper/remote.py uses to import trojmiasto.pl events from outside AWS, as the bot
 
 # The scraper runs on a computer outside AWS, through RunnerRole. The bot's password and the runner user's access key
-# are set by hand: scraper/README.md, "On an always-on computer".
+# are set by hand.
 
 # Two outputs pass on other stacks' exports, so remote.py needs only this stack.
 Metadata:

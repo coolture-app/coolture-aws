@@ -1,6 +1,6 @@
 from collections.abc import Mapping, Sequence
 
-# Measured on labelled posts for the current model, so measure them again after a model change (see the README).
+# Measured on labelled posts for the current model, so measure them again after a model change.
 SECOND_MARGIN = 0.0085
 KIDS_KIND = "kids"
 KIDS_MIN_LEAD = -0.0019
