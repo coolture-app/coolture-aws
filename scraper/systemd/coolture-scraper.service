@@ -1,6 +1,5 @@
 [Unit]
 Description=Coolture scraper: imports new trojmiasto.pl events into AWS
-Documentation=https://github.com/coolture-app/coolture-aws/blob/main/scraper/README.md
 Wants=network-online.target
 After=network-online.target time-sync.target
 
